@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; background-color: #f4f7f6; }
+        h1 { color: #007bff; text-align: center; margin-bottom: 25px; }
+        
+        
+        #taskInput { padding: 10px; width: 70%; border: 1px solid #ccc; border-radius: 4px; }
+        #addTaskBtn { padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        #addTaskBtn:hover { background-color: #218838; }
+
+        #taskList { list-style: none; padding: 0; margin-top: 20px; }
+        #taskList li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            background-color: white;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+      
+        .delete-btn {
+            padding: 5px 10px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+     
+        .completed {
+            text-decoration: line-through;
+            color: #888;
+            background-color: #e9ecef ; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1> To-Do List</h1>
+
+    <div>
+        <input type="text" id="taskInput" placeholder="Enter a new task...">
+        <button id="addTaskBtn">Add Task</button>
+    </div>
+
+    <ul id="taskList">
+        </ul>
+
+    <script>
+       
+        
+       
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskList = document.getElementById('taskList');
+        
+        
+        let tasks = [];
+        let taskId = 0; 
+
+        
+       
+     
+        function addTask() {
+            const taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+          
+            const newTask = {
+                id: taskId++,
+                text: taskText,
+                completed: false
+            };
+            tasks.push(newTask);
+
+           
+            renderTask(newTask);
+
+            
+            taskInput.value = '';
+        }
+
+      
+        function renderTask(task) {
+           
+            const listItem = document.createElement('li');
+            listItem.setAttribute('data-id', task.id);
+
+           
+            const textSpan = document.createElement('span');
+            textSpan.textContent = task.text;
+            
+           
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Delete';
+            deleteButton.classList.add('delete-btn');
+
+        
+            
+            
+            textSpan.addEventListener('click', function() {
+                
+                task.completed = !task.completed;
+                
+                
+                listItem.classList.toggle('completed');
+            });
+            //delete
+       
+            deleteButton.addEventListener('click', function() {
+                deleteTask(task.id, listItem);
+            });
+
+    
+            listItem.appendChild(textSpan);
+            listItem.appendChild(deleteButton);
+            taskList.appendChild(listItem);
+        }
+        
+       
+        function deleteTask(id, listItemElement) {
+           
+            taskList.removeChild(listItemElement);
+        }
+
+   
+        addTaskBtn.addEventListener('click', addTask);
+
+        
+        taskInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addTask();
+            }
+        });
+
+    </script>
+</body>
+</html>

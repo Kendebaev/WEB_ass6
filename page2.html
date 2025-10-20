@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Task</title>
+    <style>
+       
+        body { font-family: sans-serif; padding: 20px; 
+        }
+        div { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; 
+        }
+        button { margin-right: 10px; padding: 8px; cursor: pointer; }
+
+        #styleBlock { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+    <h2>Task 2: Content</h2>
+    <p id="contentPar">Original paragraph text.</p>
+    <button id="changeTextBtn">Change Text</button>
+
+    <hr>
+
+    <h2>Task 3: Styles</h2>
+    <div id="styleBlock">
+        This is the style container.
+    </div>
+    <button id="colorBtn">Change Color</button>
+    <button id="sizeBtn">Change Size</button>
+
+    <hr>
+
+    <h2>Task 4: Elements</h2>
+    <ul id="itemList">
+        <li>Item 1 </li>
+    </ul>
+    <button id="addBtn">Add Item</button>
+    <button id="removeBtn">Remove Item</button>
+
+   <script>
+   
+        const paragraphElement = document.getElementById('contentPar');
+        const changeButton = document.getElementById('changeTextBtn');
+        
+     
+        function updateParagraphText() {
+           
+            paragraphElement.innerHTML = "🎉 The **text has been successfully updated!** 🎉";
+        }
+
+    
+        changeButton.addEventListener('click', updateParagraphText);
+
+
+    
+        const styleBlock = document.getElementById('styleBlock');
+        const colorButton = document.getElementById('colorBtn');
+        const sizeButton = document.getElementById('sizeBtn');
+
+        
+        function changeBlockColor() {
+            
+            styleBlock.style.backgroundColor = 'lightcoral';
+        }
+
+        
+        function changeBlockSize() {
+            
+            styleBlock.style.fontSize = '26px'; 
+        }
+
+        colorButton.addEventListener('click', changeBlockColor);
+        sizeButton.addEventListener('click', changeBlockSize);
+
+
+    
+
+        const listContainer = document.getElementById('itemList');
+        const addButton = document.getElementById('addBtn');
+        const removeButton = document.getElementById('removeBtn');
+        
+        let itemCounter = 1; 
+
+       
+        function addItem() {
+            itemCounter++;
+            
+    
+            const newListItem = document.createElement('li');
+            
+            newListItem.textContent = `Item ${itemCounter}`;
+            
+         
+            listContainer.appendChild(newListItem);
+        }
+
+        
+        function removeItem() {
+            
+            const lastItem = listContainer.lastElementChild;
+            
+          
+            if (lastItem) {
+                
+                listContainer.removeChild(lastItem);
+                itemCounter--; 
+            }
+        }
+
+        addButton.addEventListener('click', addItem);
+        removeButton.addEventListener('click', removeItem);
+
+    </script>
+    <button><a href="page3.html">page3</a></button>
+    
+</body>
+</html>
